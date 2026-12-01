@@ -188,34 +188,42 @@ export const projectsData = [
   {
     id: "attendflow",
     title: "AttendFlow",
-    subtitle: "Leave Management System",
+    subtitle: "Intelligent Leave & Workforce Operations Platform",
     featured: false,
     badge: "Full Stack Workflow",
     image: "/images/projects/attendflow.svg",
-    description: "A web-based leave management application designed to streamline leave requests, approvals, and escalation workflows.",
+    description: "An intelligent leave and workforce operations platform featuring automated policy validation, SLA-based approval escalation, real-time team availability insights, and role-based dashboards.",
     techStack: [
-      "React.js",
-      "JavaScript",
+      "React 18",
       "Python",
       "Flask",
-      "REST APIs"
+      "MongoDB",
+      "PyMongo",
+      "APScheduler",
+      "JWT",
+      "Recharts",
+      "Vite 5",
+      "React Router",
+      "Axios",
+      "Pytest"
     ],
     keyFeatures: [
-      "Dedicated employee interface for leave request submission with automatic balance checks.",
-      "Multi-tier approval workflows supporting supervisor reviews and hierarchical approvals.",
-      "Automated escalation triggers for unreviewed requests exceeding SLA thresholds.",
-      "Dual client and server-side validation ensuring request compliance.",
-      "Clean integration between React components and Flask REST endpoints."
+      "Role-Based Access Control & JWT Authentication: Separate Employee, Manager, and Administrator dashboards with Flask-JWT-Extended, Werkzeug PBKDF2 password hashing, and role-specific permissions.",
+      "Intelligent Leave Policy Validation: Calculates working days excluding weekends and configured company holidays, prevents overlapping requests, validates balances and maximum consecutive leave limits, and deducts balances only upon approval.",
+      "Smart Approval & Escalation Engine: APScheduler-based background processing with configurable approval deadlines (default 48 hours), automatic Level 1 Manager to Level 2 Admin escalation, duplicate prevention, manual escalation, and escalation history.",
+      "Team Availability Intelligence: Calculates department-level workforce coverage percentages and displays staffing shortage warnings before manager approval decisions.",
+      "Leave Pattern Analytics: Interactive Recharts dashboards with monthly leave trends, leave category breakdowns, and department-level absence insights powered by MongoDB aggregation.",
+      "Notifications & Audit Trail: Persistent notifications for submissions, approvals, rejections, cancellations, and escalations alongside a chronological, role-scoped, append-only audit trail."
     ],
-    problemStatement: "Manual leave tracking through emails leads to approval delays, untracked absences, and missed escalation deadlines.",
-    solution: "AttendFlow delivers a structured, transparent leave orchestration workflow with real-time status transitions and automated escalation.",
-    myContribution: "Built the responsive leave application UI in React.js and connected it to Python Flask REST endpoints. Designed the multi-tier approval workflow logic and form validation rules.",
+    problemStatement: "Manual leave tracking leads to policy inconsistencies, overlapping requests, lack of visibility into department workforce coverage, and missed approval deadlines.",
+    solution: "AttendFlow is a full-stack, role-based leave management and workforce operations platform built using React 18 (Vite), Python Flask, MongoDB (PyMongo), and APScheduler that replaces manual leave tracking with automated policy validation, team availability intelligence, SLA-based escalation, analytics, notifications, and an audit trail.",
+    myContribution: "Developed the full-stack platform with React 18, Vite 5, React Router, Axios, Recharts, Lucide React, and CSS on the frontend, and Python 3.8, Flask Blueprints, Flask-JWT-Extended, Werkzeug, APScheduler, Flask-CORS, MongoDB (PyMongo), and Pytest with an isolated test database on the backend.",
     challenges: [
-      "Synchronizing client state with backend validation rules for variable leave allowances.",
-      "Designing clean workflow transitions between employee submission and managerial escalation."
+      "Preventing duplicate escalations across APScheduler background runs while supporting manual escalation and escalation history.",
+      "Calculating working days excluding weekends and configured company holidays while preventing overlapping leave requests.",
+      "Computing department-level workforce coverage percentages and MongoDB aggregation-based leave pattern analytics."
     ],
-    githubUrl: null,
-    githubPlaceholder: "Repository URL pending publication",
+    githubUrl: "https://github.com/TheKT-Github/AttendFlow",
     liveUrl: null
   }
 ];
