@@ -60,7 +60,7 @@ export const skillsData = [
   {
     category: "Databases",
     icon: "Database",
-    skills: ["Oracle SQL", "MySQL", "MongoDB", "H2"]
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "H2"]
   },
   {
     category: "Tools & Platforms",
